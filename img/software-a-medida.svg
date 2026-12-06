@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" overflow="hidden" font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">
+  <style>
+    .linea { transform-box: fill-box; transform-origin: left; animation: escribir 6s ease-in-out infinite; }
+    .l2 { animation-delay: .5s; } .l3 { animation-delay: 1s; } .l4 { animation-delay: 1.5s; }
+    .l5 { animation-delay: 2s; } .l6 { animation-delay: 2.5s; }
+    @keyframes escribir { 0% { transform: scaleX(0); } 15%,85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+    .cursor { animation: parpadeo 1s steps(2) infinite; }
+    @keyframes parpadeo { 50% { opacity: 0; } }
+    .flota { animation: flota 3.6s ease-in-out infinite; }
+    .flota2 { animation: flota 4.4s ease-in-out infinite .8s; }
+    .flota3 { animation: flota 5s ease-in-out infinite .3s; }
+    @keyframes flota { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .tarjeta { animation: subir 4s ease-in-out infinite; }
+    .t2 { animation-delay: .6s; } .t3 { animation-delay: 1.2s; }
+    @keyframes subir { 0% { opacity: 0; transform: translateY(18px); } 20%,80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+    .barra { transform-box: fill-box; transform-origin: left; animation: escribir 5s ease-in-out infinite 1s; }
+    .pulso { transform-box: fill-box; transform-origin: center; animation: pulso 2.4s ease-in-out infinite; }
+    @keyframes pulso { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B2624"/>
+      <stop offset="1" stop-color="#171030"/>
+    </linearGradient>
+    <linearGradient id="menta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A0E4E4"/>
+      <stop offset="1" stop-color="#6EB59B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#fondo)"/>
+  <circle cx="680" cy="80" r="140" fill="#3A2675" opacity=".25"/>
+  <circle cx="90" cy="450" r="130" fill="#31807A" opacity=".2"/>
+
+  <!-- Ventana de código -->
+  <g>
+    <rect x="70" y="90" width="430" height="300" rx="16" fill="#15171C" stroke="#2A2E37" stroke-width="2"/>
+    <path d="M70 106 a16 16 0 0 1 16 -16 h398 a16 16 0 0 1 16 16 v22 h-430 z" fill="#1E2128"/>
+    <circle cx="96" cy="109" r="6" fill="#FF6B6B"/>
+    <circle cx="118" cy="109" r="6" fill="#FFB347"/>
+    <circle cx="140" cy="109" r="6" fill="#6EB59B"/>
+    <!-- líneas de código que se escriben -->
+    <rect class="linea" x="100" y="156" width="150" height="12" rx="6" fill="#A0E4E4"/>
+    <rect class="linea l2" x="124" y="186" width="230" height="12" rx="6" fill="#6EB59B"/>
+    <rect class="linea l3" x="124" y="216" width="180" height="12" rx="6" fill="#8A74D6"/>
+    <rect class="linea l4" x="148" y="246" width="260" height="12" rx="6" fill="#C5CAD3" opacity=".7"/>
+    <rect class="linea l5" x="124" y="276" width="120" height="12" rx="6" fill="#FFB347"/>
+    <rect class="linea l6" x="100" y="306" width="90" height="12" rx="6" fill="#A0E4E4"/>
+    <rect class="cursor" x="204" y="300" width="4" height="24" fill="#F5F7FA"/>
+    <!-- barra de progreso de despliegue -->
+    <rect x="100" y="350" width="370" height="10" rx="5" fill="#2A2E37"/>
+    <rect class="barra" x="100" y="350" width="370" height="10" rx="5" fill="#31807A"/>
+  </g>
+
+  <!-- Teléfono con app -->
+  <g class="flota">
+    <rect x="540" y="110" width="170" height="320" rx="26" fill="#2C313C"/>
+    <rect x="550" y="122" width="150" height="296" rx="18" fill="#0F1115"/>
+    <rect x="602" y="128" width="46" height="8" rx="4" fill="#2C313C"/>
+    <rect x="566" y="150" width="70" height="12" rx="6" fill="#F5F7FA"/>
+    <rect class="tarjeta" x="566" y="184" width="118" height="54" rx="12" fill="#1C3330"/>
+    <circle class="tarjeta" cx="590" cy="211" r="12" fill="url(#menta)"/>
+    <rect class="tarjeta t2" x="566" y="250" width="118" height="54" rx="12" fill="#2A2148"/>
+    <circle class="tarjeta t2" cx="590" cy="277" r="12" fill="#8A74D6"/>
+    <rect class="tarjeta t3" x="566" y="316" width="118" height="54" rx="12" fill="#1C3330"/>
+    <circle class="tarjeta t3" cx="590" cy="343" r="12" fill="url(#menta)"/>
+    <rect x="590" y="388" width="70" height="20" rx="10" fill="#31807A"/>
+  </g>
+
+  <!-- Símbolos flotando -->
+  <g class="flota2" transform="translate(520 60)">
+    <rect x="-34" y="-24" width="68" height="48" rx="12" fill="#3A2675"/>
+    <path d="M-10 -9 L-21 0 L-10 9 M-3 11 L3 -11 M10 -9 L21 0 L10 9" fill="none" stroke="#A0E4E4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="flota3" transform="translate(60 420)">
+    <circle r="28" fill="#31807A"/>
+    <path d="M-12 0 l8 8 l16 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle class="pulso" cx="740" cy="250" r="8" fill="#A0E4E4"/>
+  <circle class="pulso" cx="505" cy="440" r="6" fill="#8A74D6"/>
+</svg>

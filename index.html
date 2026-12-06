@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trima | Software a medida y soporte técnico en Chile</title>
-  <meta name="description" content="Trima desarrolla sitios web y apps a medida, repara computadores, consolas, televisores y electrodomésticos, e imprime repuestos en 3D. Atención en todo Chile.">
+  <meta name="description" content="Trima Diseño y Tecnología SpA, de Javiera Escobar Montoya: sitios web y apps a medida, reparación de computadores, consolas y electrodomésticos, impresión 3D y diseño de cascos, disfraces y juguetes. Arte digital de Trinidad Oyanader Escobar. Atención en todo Chile.">
+  <meta name="author" content="Javiera Escobar Montoya">
   <link rel="canonical" href="https://www.trimaingenieria.cl/">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="img/favicon.png">
@@ -27,8 +28,30 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": "https://www.trimaingenieria.cl/#empresa",
     "name": "Trima",
+    "legalName": "Trima Diseño y Tecnología SpA",
     "url": "https://www.trimaingenieria.cl/",
+    "founder": {
+      "@type": "Person",
+      "@id": "https://www.trimaingenieria.cl/#javiera-escobar-montoya",
+      "name": "Javiera Escobar Montoya",
+      "jobTitle": "Dueña y fundadora",
+      "description": "Desarrolladora de software con foco en backend y seguridad, reparación de equipos e impresión 3D. Madre de Trinidad Oyanader Escobar.",
+      "knowsAbout": ["Desarrollo de software", "Backend", "Seguridad informática", "Reparación de equipos electrónicos", "Impresión 3D"],
+      "children": { "@id": "https://www.trimaingenieria.cl/#trinidad-oyanader-escobar" },
+      "worksFor": { "@id": "https://www.trimaingenieria.cl/#empresa" }
+    },
+    "employee": {
+      "@type": "Person",
+      "@id": "https://www.trimaingenieria.cl/#trinidad-oyanader-escobar",
+      "name": "Trinidad Oyanader Escobar",
+      "jobTitle": "Artista digital",
+      "description": "Artista digital e ilustradora de la identidad visual de los proyectos de Trima. Hija de Javiera Escobar Montoya.",
+      "knowsAbout": ["Arte digital", "Ilustración digital", "Identidad visual"],
+      "parent": { "@id": "https://www.trimaingenieria.cl/#javiera-escobar-montoya" },
+      "worksFor": { "@id": "https://www.trimaingenieria.cl/#empresa" }
+    },
     "logo": "https://www.trimaingenieria.cl/img/logo-trima-512.png",
     "image": "https://www.trimaingenieria.cl/img/og-trima.jpg",
     "description": "Desarrollo de software a medida (sitios web y apps), soporte técnico, reparación de equipos electrónicos y electrodomésticos, e impresión 3D de repuestos.",
@@ -43,13 +66,23 @@
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desarrollo de sitios web y apps a medida" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soporte y solución de problemas de hardware y software" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reparación de consolas de videojuegos, televisores, equipos de música y electrodomésticos" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Impresión 3D de repuestos y piezas plásticas" } }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Impresión 3D y diseño a medida: repuestos, cascos, disfraces y juguetes" } }
       ]
     }
   }
   </script>
 
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
   <style>
+    /* Inter, alojada en el propio sitio: misma fuente en toda la página */
+    @font-face {
+      font-family: "Inter";
+      src: url("fonts/inter-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
     /* Fondo negro con tarjetas gris oscuro para que resalten */
     :root {
       --fondo: #000;
@@ -65,7 +98,8 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
       color: var(--texto);
       background: var(--fondo);
       line-height: 1.6;
@@ -83,7 +117,8 @@
     }
     .barra { display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--titulo); font-weight: 700; font-size: 1.35rem; }
-    .marca img { width: 44px; height: auto; }
+    .marca img { width: 50px; height: auto; transition: transform .3s; }
+    .marca:hover img { transform: rotate(-6deg) scale(1.08); }
     nav { display: flex; gap: 22px; }
     nav a { color: var(--titulo); text-decoration: none; font-size: .95rem; }
     nav a:hover { color: var(--teal); }
@@ -91,6 +126,7 @@
     /* Portada */
     .portada { padding: 72px 0 64px; background: linear-gradient(160deg, #0A2422 0%, #000 55%, #170F2B 100%); }
     .portada .contenedor { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+    h1, h2, h3, h4 { letter-spacing: -0.02em; font-weight: 600; }
     h1 { color: var(--titulo); font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; margin: 0 0 16px; }
     .portada p { font-size: 1.12rem; margin: 0 0 28px; max-width: 34em; }
     .portada .logo-grande { max-width: 300px; margin: 0 auto; }
@@ -119,6 +155,7 @@
     /* Tarjeta de ancho completo con imagen al lado */
     .servicio.ancho { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
     .servicio.ancho img { border-radius: 12px; }
+    .servicio img.ilustracion { width: 100%; border-radius: 12px; margin-bottom: 20px; }
 
     /* Portafolio */
     #portafolio { border-top: 1px solid var(--borde); }
@@ -132,14 +169,84 @@
     .proyecto p { margin: 0 0 16px; flex: 1; }
     .proyecto a { font-weight: 600; text-decoration: none; }
     .proyecto a:hover { text-decoration: underline; }
+    .proyecto.invitacion { background: linear-gradient(160deg, #0A2422 0%, var(--tarjeta) 60%, #170F2B 100%); justify-content: center; }
+    .proyecto.invitacion .info { justify-content: center; flex: 1; padding: 32px 28px; }
+    .proyecto.invitacion p { flex: none; margin-bottom: 22px; font-size: 1.05rem; }
+    .proyecto.invitacion h4 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); }
+    .proyecto.proceso { grid-column: 1 / -1; }
+    .proyecto.proceso > img { aspect-ratio: 1200 / 520; }
+    .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .paso { display: flex; gap: 14px; align-items: center; padding: 18px 22px 22px; }
+    .paso + .paso { border-left: 1px solid var(--borde); }
+    .paso .num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; }
+    .paso h4 { margin: 0; color: var(--titulo); font-size: 1.15rem; }
     .etiqueta { display: inline-block; font-size: .85rem; font-weight: 600; color: #D6CCF5; background: #2A2148; padding: 4px 12px; border-radius: 999px; align-self: flex-start; }
+
+    /* Quiénes somos */
+    #nosotras { border-top: 1px solid var(--borde); }
+    .historia { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+    .relato { display: flex; flex-direction: column; gap: 22px; }
+    .capitulo { margin: 0; padding-left: 20px; border-left: 3px solid var(--borde); font-size: 1.05rem; }
+    .capitulo strong { color: var(--titulo); }
+    .cap-1 { border-image: linear-gradient(var(--teal), var(--menta)) 1; }
+    .cap-2 { border-image: linear-gradient(#8A74D6, #5B47A8) 1; }
+    .cap-3 { border-image: linear-gradient(var(--menta), #8A74D6) 1; color: var(--titulo); }
+    /* Dos círculos (tecnología y arte) que se juntan en el logo de Trima */
+    .venn { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1.25; margin: 0 auto; }
+    .circulo { position: absolute; top: 4%; width: 62%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; mix-blend-mode: screen; }
+    .c-codigo { left: 0; background: radial-gradient(circle at 35% 35%, #31807A, #123532); color: var(--cielo); font-size: 2.2rem; font-weight: 700; padding-right: 30%; }
+    .c-arte { right: 0; background: radial-gradient(circle at 65% 35%, #8A74D6, #2A2148); color: #D6CCF5; padding-left: 30%; }
+    .venn-logo { position: absolute; left: 50%; top: 35%; width: 22%; transform: translateX(-50%); filter: drop-shadow(0 0 14px rgba(160,228,228,.5)); }
+    .venn-etq { position: absolute; bottom: 4%; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .e-codigo { left: 6%; color: var(--menta); }
+    .e-arte { right: 6%; color: #B9A9F0; }
+    .js .venn .c-codigo { transform: translateX(-45%); opacity: 0; }
+    .js .venn .c-arte { transform: translateX(45%); opacity: 0; }
+    .js .venn .venn-logo, .js .venn .venn-etq { opacity: 0; }
+    .js .venn.visible .c-codigo, .js .venn.visible .c-arte { transform: none; opacity: 1; transition: transform 1.6s cubic-bezier(.2,.7,.2,1), opacity 1s; }
+    .js .venn.visible .venn-logo, .js .venn.visible .venn-etq { opacity: 1; transition: opacity 1s 1.2s; }
+    .venn.visible .venn-logo { animation: flotar-logo 5s ease-in-out 2s infinite; }
+    @keyframes flotar-logo { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+    .venn.visible .circulo { animation: latido 6s ease-in-out 2s infinite; }
+    @keyframes latido { 0%, 100% { scale: 1; } 50% { scale: 1.04; } }
 
     /* Contacto */
     .contacto { text-align: center; }
-    .contacto .botones { justify-content: center; margin-top: 24px; }
-    .boton.whatsapp { background: #1F8F4E; color: #fff; }
+    .contactos { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 44px; margin-top: 28px; }
+    .contactos a { display: inline-flex; align-items: center; gap: 12px; color: var(--titulo); text-decoration: none; font-weight: 500; font-size: 1.1rem; transition: color .2s; }
+    .contactos svg { color: var(--menta); flex: none; transition: color .2s, transform .2s; }
+    .contactos a:hover, .contactos a:hover svg { color: var(--cielo); }
+    .contactos a:hover svg { transform: translateY(-2px); }
 
     footer { border-top: 1px solid var(--borde); padding: 24px 0; text-align: center; font-size: .9rem; }
+
+    /* Movimiento */
+    .portada { background-size: 200% 200%; animation: fondo 14s ease-in-out infinite alternate; }
+    @keyframes fondo { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+    .portada .logo-grande { animation: flotar 5s ease-in-out infinite; }
+    @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    @keyframes entrar { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .portada h1 { animation: entrar .8s both; }
+    .portada p { animation: entrar .8s .15s both; }
+    .portada .botones { animation: entrar .8s .3s both; }
+    nav a { position: relative; }
+    nav a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px; background: var(--menta); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+    nav a:hover::after { transform: scaleX(1); }
+    .servicio, .proyecto { transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .servicio:hover, .proyecto:hover { transform: translateY(-6px); border-color: var(--teal); box-shadow: 0 12px 32px rgba(49,128,122,.18); }
+    .proyecto img { transition: transform .5s; }
+    .proyecto:hover img { transform: scale(1.04); }
+    .servicio .icono { transition: transform .3s; }
+    .servicio:hover .icono { transform: rotate(-8deg) scale(1.1); }
+    /* Aparecen al hacer scroll (solo si hay JavaScript) */
+    .js .aparece { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--retraso, 0s); }
+    .js .aparece.visible { opacity: 1; transform: none; }
+    .js .aparece.visible.servicio:hover, .js .aparece.visible.proyecto:hover { transform: translateY(-6px); transition-delay: 0s; transition-duration: .25s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .aparece { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
 
     @media (max-width: 760px) {
       nav { display: none; }
@@ -149,7 +256,9 @@
       .portada p { margin-left: auto; margin-right: auto; }
       .portada .botones { justify-content: center; }
       section { padding: 56px 0; }
-      .servicios, .grilla, .servicio.ancho { grid-template-columns: 1fr; }
+      .servicios, .grilla, .servicio.ancho, .historia, .pasos { grid-template-columns: 1fr; }
+      .paso + .paso { border-left: 0; border-top: 1px solid var(--borde); }
+      .historia { gap: 32px; }
     }
   </style>
 </head>
@@ -158,11 +267,12 @@
 <header>
   <div class="contenedor barra">
     <a class="marca" href="#inicio" aria-label="Trima, inicio">
-      <img src="img/logo-trima.png" alt="" width="160" height="136">Trima
+      <img src="img/logo-trima.png" alt="Trima" width="160" height="136">
     </a>
     <nav aria-label="Secciones">
       <a href="#servicios">Servicios</a>
       <a href="#portafolio">Portafolio</a>
+      <a href="#nosotras">Quiénes somos</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -186,31 +296,30 @@
   <section id="servicios">
     <div class="contenedor">
       <h2>Servicios</h2>
-      <p class="bajada">Tres formas de ayudarte, con atención cercana y en simple.</p>
+      <p class="bajada">Soluciones tecnológicas a medida para personas y empresas.</p>
       <div class="servicios">
         <article class="servicio">
+          <img class="ilustracion" src="img/software-a-medida.svg" alt="Ventana de código que se escribe sola junto a una app en un teléfono" width="800" height="500" loading="lazy">
           <div class="icono" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           </div>
           <h3>Software a medida</h3>
-          <p>Desarrollo a la medida de lo que necesitas, desde la idea hasta la publicación.</p>
           <ul>
-            <li>Sitios web rápidos y bien posicionados en Google</li>
-            <li>Apps para Android, iPhone y web</li>
+            <li>Sitios web optimizados y posicionados en Google</li>
+            <li>Aplicaciones móviles (Android e iPhone) y web</li>
             <li>Sistemas de reservas, pedidos y gestión</li>
           </ul>
         </article>
         <article class="servicio">
+          <img class="ilustracion" src="img/soporte-reparacion.svg" alt="Notebook en reparación con una llave inglesa, engranajes y un control de consola" width="800" height="500" loading="lazy">
           <div class="icono" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
           </div>
-          <h3>Soporte y reparación de equipos</h3>
-          <p>Si tiene un sistema, lo puedo arreglar: diagnóstico y reparación de hardware y software de todo tipo.</p>
+          <h3>Soporte técnico: hardware y software</h3>
           <ul>
-            <li>Computadores lentos, que no encienden o con virus</li>
-            <li>Consolas de videojuegos</li>
-            <li>Televisores, equipos de música y todo tipo de electrodomésticos</li>
-            <li>Programas, redes, impresoras y celulares</li>
+            <li>Hardware: computadores, notebooks, consolas, televisores y electrodomésticos</li>
+            <li>Software: eliminación de virus, instalación y optimización de sistemas</li>
+            <li>Redes, impresoras y dispositivos móviles</li>
           </ul>
         </article>
         <article class="servicio ancho">
@@ -218,13 +327,13 @@
             <div class="icono" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
             </div>
-            <h3>Impresión 3D de repuestos</h3>
-            <p>¿Se rompió una pieza plástica y no encuentras el repuesto? La diseño y la imprimo en 3D a la medida.</p>
+            <h3>Impresión 3D y diseño a medida</h3>
             <ul>
-              <li>Carcasas y piezas de computadores y consolas</li>
-              <li>Piezas plásticas de autos: clips, perillas, tapas y soportes</li>
-              <li>Engranajes y piezas de electrodomésticos</li>
-              <li>Cualquier pieza a partir de la original rota o de una foto con medidas</li>
+              <li>Carcasas y piezas para computadores y consolas</li>
+              <li>Piezas automotrices: clips, perillas, tapas y soportes</li>
+              <li>Engranajes y repuestos para electrodomésticos</li>
+              <li>Cascos, disfraces, accesorios y juguetes diseñados desde cero</li>
+              <li>Réplica de piezas a partir de la original o de una fotografía con medidas</li>
             </ul>
           </div>
           <img src="img/impresion-3d.svg" alt="Impresora 3D fabricando un repuesto plástico, junto a un engranaje, una perilla y una esquina de carcasa" width="800" height="500" loading="lazy">
@@ -249,11 +358,26 @@
           </div>
         </article>
         <article class="proyecto">
-          <img src="img/armadoymontaje.jpg" alt="Portada del sitio de Armado y Montaje A&amp;M" width="800" height="500" loading="lazy">
+          <img src="img/armadoymontaje.jpg" alt="Portada del sitio de Armado y Montaje A&amp;M" width="688" height="430" loading="lazy">
           <div class="info">
             <h4>Armado y Montaje A&amp;M</h4>
             <p>Sitio web para empresa de andamios certificados en La Serena, orientado a minería, industria y construcción.</p>
             <a href="https://armadoymontaje.cl" target="_blank" rel="noopener">Visitar armadoymontaje.cl →</a>
+          </div>
+        </article>
+        <article class="proyecto">
+          <img src="img/trimadash.jpg" alt="Portada del sitio de TrimaDash: repartidora en bicicleta frente al letrero de Huasco" width="800" height="500" loading="lazy">
+          <div class="info">
+            <h4>TrimaDash</h4>
+            <p>Sitio web de la app de pedidos y reparto de Huasco, con secciones para clientes, comercios y repartidores que quieren sumarse.</p>
+            <a href="https://trimadash.cl" target="_blank" rel="noopener">Visitar trimadash.cl →</a>
+          </div>
+        </article>
+        <article class="proyecto invitacion">
+          <div class="info">
+            <h4>¿Tienes una idea?</h4>
+            <p>Cuéntame qué necesita tu negocio y lo convertimos en tu próximo sitio web o app.</p>
+            <a href="https://wa.me/56934345416?text=Hola%20Trima%2C%20quiero%20cotizar" target="_blank" rel="noopener">Escríbeme por WhatsApp →</a>
           </div>
         </article>
       </div>
@@ -261,11 +385,10 @@
       <h3 class="grupo">Apps</h3>
       <div class="grilla">
         <article class="proyecto">
-          <img src="img/trimadash.jpg" alt="Ilustración de TrimaDash: repartidora en bicicleta en Huasco" width="800" height="500" loading="lazy">
+          <img src="img/trimadash-perfiles.svg" alt="Animación de TrimaDash: los perfiles Cliente, Comercio, Repartidor y Administrador se unen en una sola app" width="800" height="500" loading="lazy">
           <div class="info">
             <h4>TrimaDash</h4>
-            <p>App de pedidos y reparto local en Huasco: los vecinos piden a comercios de la zona y repartidores locales los entregan.</p>
-            <span class="etiqueta">En desarrollo</span>
+            <p>App de pedidos y reparto local en Huasco, con 4 perfiles en una sola app: clientes, comercios, repartidores y administrador. Los vecinos piden a comercios de la zona y repartidores locales los entregan.</p>
           </div>
         </article>
         <article class="proyecto">
@@ -277,24 +400,85 @@
           </div>
         </article>
       </div>
+
+      <h3 class="grupo">Diseño y fabricación</h3>
+      <div class="grilla">
+        <article class="proyecto proceso">
+          <img src="img/proceso-casco.svg" alt="Animación del proceso de fabricación de un casco de Darth Vader: cálculo y despiece en Pepakura, modelado 3D en Fusion y casco terminado" width="1200" height="520" loading="lazy">
+          <ol class="pasos">
+            <li class="paso"><span class="num">1</span><div><h4>Cálculo y despiece</h4></div></li>
+            <li class="paso"><span class="num">2</span><div><h4>Modelado</h4></div></li>
+            <li class="paso"><span class="num">3</span><div><h4>Terminado</h4></div></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotras" class="nosotras">
+    <div class="contenedor">
+      <h2>La historia de Trima Diseño y Tecnología SpA</h2>
+      <div class="historia">
+        <div class="venn" aria-hidden="true">
+          <div class="circulo c-codigo"><span>&lt;/&gt;</span></div>
+          <div class="circulo c-arte">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.3a3.7 3.7 0 0 0 3.7-3.7C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>
+          </div>
+          <img class="venn-logo" src="img/logo-trima-512.png" alt="" width="96" height="96" loading="lazy">
+          <span class="venn-etq e-codigo">Tecnología</span>
+          <span class="venn-etq e-arte">Arte digital</span>
+        </div>
+        <div class="relato">
+          <p class="capitulo cap-1"><strong>Javiera Escobar Montoya</strong>, fundadora de Trima Diseño y Tecnología SpA, se desenvuelve tanto en el hardware como en el software. Desarrolla sistemas, gestiona el backend y la seguridad informática, además de diagnosticar y reparar equipos electrónicos, rescatando lo que otros dan por perdido y fabricando piezas funcionales.</p>
+          <p class="capitulo cap-2">Su hija, <strong>Trinidad Oyanader Escobar</strong>, artista digital, complementa esta base técnica con una dirección creativa de alto nivel. A través de la ilustración y el diseño visual, transforma ideas en identidades de marca memorables.</p>
+          <p class="capitulo cap-3">La sinergia entre ambas define la propuesta de valor de la compañía: un equilibrio perfecto entre la ingeniería de sistemas y la expresión artística, donde la tecnología cobra alma y el diseño adquiere un propósito estratégico.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="contacto" class="contacto">
     <div class="contenedor">
-      <h2>Conversemos</h2>
-      <p class="bajada">Cuéntame qué necesitas y te respondo a la brevedad. Atiendo en todo Chile.</p>
-      <div class="botones">
-        <a class="boton whatsapp" href="https://wa.me/56934345416?text=Hola%20Trima%2C%20quiero%20cotizar" target="_blank" rel="noopener">WhatsApp +56 9 3434 5416</a>
-        <a class="boton secundario" href="mailto:trimacustomsoftware@gmail.com">trimacustomsoftware@gmail.com</a>
+      <h2>Cuéntame qué necesitas</h2>
+      <div class="contactos">
+        <a href="https://wa.me/56934345416?text=Hola%20Trima%2C%20quiero%20cotizar" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al +56 9 3434 5416">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+          <span>+56 9 3434 5416</span>
+        </a>
+        <a href="mailto:trimacustomsoftware@gmail.com" aria-label="Enviar un correo a trimacustomsoftware@gmail.com">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span>trimacustomsoftware@gmail.com</span>
+        </a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="contenedor">© 2026 Trima · Software a medida y soporte técnico · Chile</div>
+  <div class="contenedor">© 2026 Trima Diseño y Tecnología SpA · Chile</div>
 </footer>
 
+<script>
+  // Animación de aparición al hacer scroll
+  (function () {
+    var els = document.querySelectorAll('h2, .bajada, h3.grupo, .servicio, .proyecto, .capitulo, .contactos');
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el, i) {
+      el.classList.add('aparece');
+      if (el.matches('.servicio, .proyecto')) el.style.setProperty('--retraso', ((i % 2) * 0.12) + 's');
+      if (el.matches('.capitulo')) el.style.setProperty('--retraso', (el.className.indexOf('cap-2') > -1 ? 0.3 : el.className.indexOf('cap-3') > -1 ? 0.6 : 0) + 's');
+      io.observe(el);
+    });
+    // El dibujo de los dos círculos también se anima al llegar a él
+    var venn = document.querySelector('.venn');
+    if (venn) io.observe(venn);
+  })();
+</script>
 </body>
 </html>
