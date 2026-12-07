@@ -122,6 +122,9 @@
     .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--titulo); font-weight: 700; font-size: 1.35rem; }
     .marca img { width: 50px; height: auto; transition: transform .3s; }
     .marca:hover img { transform: rotate(-6deg) scale(1.08); }
+    html { scroll-padding-top: 64px; }
+    .menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: 1px solid var(--borde); border-radius: 10px; color: var(--titulo); cursor: pointer; }
+    .menu-btn svg { width: 22px; height: 22px; }
     nav { display: flex; gap: 22px; }
     nav a { color: var(--titulo); text-decoration: none; font-size: .95rem; }
     nav a:hover { color: var(--teal); }
@@ -169,12 +172,12 @@
     .proyecto.proceso { grid-column: 1 / -1; }
     .proyecto.proceso > img { aspect-ratio: 1200 / 520; }
     .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
-    .paso { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px 22px; }
+    .paso { padding: 20px 22px 22px; }
     .paso + .paso { border-left: 1px solid var(--borde); }
-    .paso .num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; }
-    .paso h4 { margin: 4px 0 6px; color: var(--titulo); font-size: 1.15rem; }
+    .paso h4 { margin: 0 0 6px; color: var(--titulo); font-size: 1.15rem; }
     .paso p { margin: 0; font-size: .95rem; }
     .bajada.intro { margin-bottom: 20px; }
+    .etiqueta.lanzamiento { color: var(--cielo); background: #12302F; }
     .etiqueta { display: inline-block; font-size: .85rem; font-weight: 600; color: #D6CCF5; background: #2A2148; padding: 4px 12px; border-radius: 999px; align-self: flex-start; }
 
     /* Quiénes somos */
@@ -243,7 +246,12 @@
     }
 
     @media (max-width: 760px) {
-      nav { display: none; }
+      .menu-btn { display: flex; }
+      nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(0,0,0,.96); border-bottom: 1px solid var(--borde); padding: 8px 20px 16px; }
+      nav.abierto { display: flex; }
+      nav a { padding: 14px 0; font-size: 1.05rem; border-bottom: 1px solid var(--borde); }
+      nav a:last-child { border-bottom: 0; }
+      nav a::after { display: none; }
       .portada { padding: 48px 0; }
       .portada .contenedor { grid-template-columns: 1fr; text-align: center; }
       .portada .logo-grande { max-width: 160px; order: -1; }
@@ -262,7 +270,10 @@
     <a class="marca" href="#inicio" aria-label="Trima, inicio">
       <img src="img/logo-trima.png" alt="Trima" width="160" height="136">
     </a>
-    <nav aria-label="Secciones">
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="menu" aria-label="Secciones">
       <a href="#servicios">Servicios</a>
       <a href="#portafolio">Portafolio</a>
       <a href="#nosotras">Quiénes somos</a>
@@ -387,6 +398,7 @@
           <div class="info">
             <h4>TrimaDash | Plataforma Integral de Pedidos y Logística Local</h4>
             <p>Aplicación multi-rol desarrollada para optimizar el comercio y el reparto en Huasco. Integra cuatro interfaces y flujos operativos en un solo ecosistema: experiencia de compra para clientes, gestión de pedidos para comercios locales, logística y rutas para repartidores, y un panel de supervisión completo para el administrador.</p>
+            <span class="etiqueta lanzamiento">En lanzamiento</span>
           </div>
         </article>
         <article class="proyecto">
@@ -405,9 +417,9 @@
         <article class="proyecto proceso">
           <img src="img/proceso-casco.svg" alt="Animación del proceso de fabricación de un casco de Darth Vader: cálculo y despiece en Pepakura, modelado 3D en Fusion y casco terminado" width="1200" height="520" loading="lazy">
           <ol class="pasos">
-            <li class="paso"><span class="num">1</span><div><h4>Cálculo y despiece</h4><p>Toma de medidas, análisis estructural y planificación técnica.</p></div></li>
-            <li class="paso"><span class="num">2</span><div><h4>Modelado</h4><p>Diseño CAD 3D de alta precisión adaptado a la función de la pieza.</p></div></li>
-            <li class="paso"><span class="num">3</span><div><h4>Terminado</h4><p>Impresión 3D con materiales resistentes y acabados listos para instalar.</p></div></li>
+            <li class="paso"><div><h4>Cálculo y despiece</h4><p>Toma de medidas, análisis estructural y planificación técnica.</p></div></li>
+            <li class="paso"><div><h4>Modelado</h4><p>Diseño CAD 3D de alta precisión adaptado a la función de la pieza.</p></div></li>
+            <li class="paso"><div><h4>Terminado</h4><p>Impresión 3D con materiales resistentes y acabados listos para instalar.</p></div></li>
           </ol>
         </article>
       </div>
@@ -458,6 +470,19 @@
 </footer>
 
 <script>
+  // Menú desplegable en pantallas pequeñas
+  (function () {
+    var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+    function cerrar() { menu.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menú'); }
+    btn.addEventListener('click', function () {
+      var abre = !menu.classList.contains('abierto');
+      menu.classList.toggle('abierto', abre);
+      btn.setAttribute('aria-expanded', abre);
+      btn.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú');
+    });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') cerrar(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 760) cerrar(); });
+  })();
   // Animación de aparición al hacer scroll
   (function () {
     var els = document.querySelectorAll('h2, .bajada, h3.grupo, .servicio, .proyecto, .capitulo, .contactos');
