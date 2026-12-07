@@ -68,7 +68,8 @@
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desarrollo de sitios web y apps a medida" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soporte y solución de problemas de hardware y software" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reparación de consolas de videojuegos, televisores, equipos de música y electrodomésticos" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Impresión 3D y diseño a medida: repuestos, cascos, disfraces y juguetes" } }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Impresión 3D y fabricación a medida: repuestos, cascos, disfraces y juguetes" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño e identidad visual: ilustración digital, logotipos y diseño de interfaces" } }
       ]
     }
   }
@@ -146,9 +147,6 @@
     }
     .servicio h3 { color: var(--titulo); margin: 0 0 8px; font-size: 1.25rem; }
     .servicio ul { margin: 12px 0 0; padding-left: 20px; }
-    /* Tarjeta de ancho completo con imagen al lado */
-    .servicio.ancho { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
-    .servicio.ancho img { border-radius: 12px; }
     .servicio img.ilustracion { width: 100%; border-radius: 12px; margin-bottom: 20px; }
 
     /* Portafolio */
@@ -171,10 +169,12 @@
     .proyecto.proceso { grid-column: 1 / -1; }
     .proyecto.proceso > img { aspect-ratio: 1200 / 520; }
     .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
-    .paso { display: flex; gap: 14px; align-items: center; padding: 18px 22px 22px; }
+    .paso { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px 22px; }
     .paso + .paso { border-left: 1px solid var(--borde); }
     .paso .num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; }
-    .paso h4 { margin: 0; color: var(--titulo); font-size: 1.15rem; }
+    .paso h4 { margin: 4px 0 6px; color: var(--titulo); font-size: 1.15rem; }
+    .paso p { margin: 0; font-size: .95rem; }
+    .bajada.intro { margin-bottom: 20px; }
     .etiqueta { display: inline-block; font-size: .85rem; font-weight: 600; color: #D6CCF5; background: #2A2148; padding: 4px 12px; border-radius: 999px; align-self: flex-start; }
 
     /* Quiénes somos */
@@ -249,7 +249,7 @@
       .portada .logo-grande { max-width: 160px; order: -1; }
       .portada p { margin-left: auto; margin-right: auto; }
       section { padding: 56px 0; }
-      .servicios, .grilla, .servicio.ancho, .historia, .pasos { grid-template-columns: 1fr; }
+      .servicios, .grilla, .historia, .pasos { grid-template-columns: 1fr; }
       .paso + .paso { border-left: 0; border-top: 1px solid var(--borde); }
       .historia { gap: 32px; }
     }
@@ -285,7 +285,7 @@
   <section id="servicios">
     <div class="contenedor">
       <h2>Servicios</h2>
-      <p class="bajada">Soluciones tecnológicas a medida para personas y empresas.</p>
+      <p class="bajada">Soluciones tecnológicas y creativas a medida para personas y empresas.</p>
       <div class="servicios">
         <article class="servicio">
           <img class="ilustracion" src="img/software-a-medida.svg" alt="Ventana de código que se escribe sola junto a una app en un teléfono" width="800" height="500" loading="lazy">
@@ -311,21 +311,31 @@
             <li>Redes, impresoras y dispositivos móviles</li>
           </ul>
         </article>
-        <article class="servicio ancho">
-          <div>
-            <div class="icono" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </div>
-            <h3>Impresión 3D y diseño a medida</h3>
-            <ul>
-              <li>Carcasas y piezas para computadores y consolas</li>
-              <li>Piezas automotrices: clips, perillas, tapas y soportes</li>
-              <li>Engranajes y repuestos para electrodomésticos</li>
-              <li>Cascos, disfraces, accesorios y juguetes diseñados desde cero</li>
-              <li>Réplica de piezas a partir de la original o de una fotografía con medidas</li>
-            </ul>
+        <article class="servicio">
+          <img class="ilustracion" src="img/impresion-3d.svg" alt="Impresora 3D fabricando un repuesto plástico, junto a un engranaje, una perilla y una esquina de carcasa" width="800" height="500" loading="lazy">
+          <div class="icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
           </div>
-          <img src="img/impresion-3d.svg" alt="Impresora 3D fabricando un repuesto plástico, junto a un engranaje, una perilla y una esquina de carcasa" width="800" height="500" loading="lazy">
+          <h3>Impresión 3D y fabricación a medida</h3>
+          <ul>
+            <li>Carcasas y piezas para computadores y consolas</li>
+            <li>Piezas automotrices: clips, perillas, tapas y soportes</li>
+            <li>Engranajes y repuestos para electrodomésticos</li>
+            <li>Cascos, disfraces, accesorios y juguetes diseñados desde cero</li>
+            <li>Réplica de piezas a partir de la original o de una fotografía con medidas</li>
+          </ul>
+        </article>
+        <article class="servicio">
+          <img class="ilustracion" src="img/diseno-identidad.svg" alt="Lienzo de diseño donde se dibuja un logotipo, junto a una paleta de colores, un lápiz digital y maquetas de interfaz" width="800" height="500" loading="lazy">
+          <div class="icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.3a3.7 3.7 0 0 0 3.7-3.7C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>
+          </div>
+          <h3>Diseño e identidad visual</h3>
+          <ul>
+            <li>Ilustración digital y creación de personajes o conceptos</li>
+            <li>Identidad de marca, logotipos y línea gráfica</li>
+            <li>Diseño de interfaces visuales (UI) para web y aplicaciones</li>
+          </ul>
         </article>
       </div>
     </div>
@@ -364,7 +374,7 @@
         <article class="proyecto invitacion">
           <div class="info">
             <h4>¿Tienes un proyecto en mente?</h4>
-            <p>Cuéntame los desafíos de tu empresa y desarrollaremos el sitio web o la aplicación a medida que necesitas para crecer.</p>
+            <p>Cuéntanos los desafíos de tu empresa y desarrollaremos el sitio web o la aplicación a medida que necesitas para crecer.</p>
             <a href="#contacto">Escríbenos →</a>
           </div>
         </article>
@@ -389,14 +399,15 @@
         </article>
       </div>
 
-      <h3 class="grupo">Diseño y fabricación</h3>
+      <h3 class="grupo">Diseño y fabricación a medida</h3>
+      <p class="bajada intro">Transformamos una idea o una pieza dañada en un componente funcional en tres etapas:</p>
       <div class="grilla">
         <article class="proyecto proceso">
           <img src="img/proceso-casco.svg" alt="Animación del proceso de fabricación de un casco de Darth Vader: cálculo y despiece en Pepakura, modelado 3D en Fusion y casco terminado" width="1200" height="520" loading="lazy">
           <ol class="pasos">
-            <li class="paso"><span class="num">1</span><div><h4>Cálculo y despiece</h4></div></li>
-            <li class="paso"><span class="num">2</span><div><h4>Modelado</h4></div></li>
-            <li class="paso"><span class="num">3</span><div><h4>Terminado</h4></div></li>
+            <li class="paso"><span class="num">1</span><div><h4>Cálculo y despiece</h4><p>Toma de medidas, análisis estructural y planificación técnica.</p></div></li>
+            <li class="paso"><span class="num">2</span><div><h4>Modelado</h4><p>Diseño CAD 3D de alta precisión adaptado a la función de la pieza.</p></div></li>
+            <li class="paso"><span class="num">3</span><div><h4>Terminado</h4><p>Impresión 3D con materiales resistentes y acabados listos para instalar.</p></div></li>
           </ol>
         </article>
       </div>
@@ -427,7 +438,7 @@
 
   <section id="contacto" class="contacto">
     <div class="contenedor">
-      <h2>Cuéntame qué necesitas</h2>
+      <h2>Cuéntanos qué necesitas</h2>
       <div class="contactos">
         <a href="https://wa.me/56934345416?text=Hola%20Trima%2C%20quiero%20cotizar" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al +56 9 3434 5416">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
